@@ -31,6 +31,10 @@ function sendHtml(res, status, html) {
   res.end(html);
 }
 
+function handleSamples(res) {
+  return sendJson(res, 200, { samples: SAMPLE_TOKENS });
+}
+
 async function handleApiCheck(res, address) {
   if (!ADDRESS_RE.test(address)) {
     return sendJson(res, 400, {
@@ -90,7 +94,7 @@ async function requestHandler(req, res) {
     }
 
     if (pathname === '/api/samples') {
-      return sendJson(res, 200, { samples: SAMPLE_TOKENS });
+      return handleSamples(res);
     }
 
     const apiMatch = pathname.match(/^\/api\/check\/(.+)$/);
@@ -114,9 +118,11 @@ async function requestHandler(req, res) {
   }
 }
 
-// Exported for serverless hosting (see api/index.js for Vercel). When run
-// directly (`npm start`), the same handler serves on a plain HTTP server.
+// Exported for serverless hosting (see the api/ directory for Vercel: each
+// route is a small function file delegating to the handlers below). When run
+// directly (`npm start`), the same handlers serve on a plain HTTP server.
 module.exports = requestHandler;
+module.exports.handlers = { handleApiCheck, handleSsrCheck, handleSamples };
 
 if (require.main === module) {
   const server = http.createServer(requestHandler);
