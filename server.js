@@ -80,7 +80,7 @@ async function handleSsrCheck(res, address) {
   }
 }
 
-const server = http.createServer(async (req, res) => {
+async function requestHandler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const pathname = url.pathname;
 
@@ -112,9 +112,16 @@ const server = http.createServer(async (req, res) => {
     console.error(err);
     return sendJson(res, 500, { error: 'Internal server error' });
   }
-});
+}
 
-server.listen(config.port, () => {
-  console.log(`PreSwap Check running at http://localhost:${config.port}`);
-  console.log(`Data mode: ${config.dataMode} (base: ${config.baseUrl})`);
-});
+// Exported for serverless hosting (see api/index.js for Vercel). When run
+// directly (`npm start`), the same handler serves on a plain HTTP server.
+module.exports = requestHandler;
+
+if (require.main === module) {
+  const server = http.createServer(requestHandler);
+  server.listen(config.port, () => {
+    console.log(`PreSwap Check running at http://localhost:${config.port}`);
+    console.log(`Data mode: ${config.dataMode} (base: ${config.baseUrl})`);
+  });
+}
