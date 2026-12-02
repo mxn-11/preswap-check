@@ -5,5 +5,5 @@
 // check-page/[address].js) and by the static public/ directory.
 module.exports = (req, res) => {
   res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify({ ok: true, app: 'preswap-check' }));
+  res.end(JSON.stringify({ ok: true, app: "preswap-check", v: 3 }));
 };
