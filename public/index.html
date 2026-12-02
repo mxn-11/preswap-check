@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreSwap Check — Solana token safety report</title>
+<meta name="description" content="Paste a Solana token address and get a plain-language pre-buy safety report, powered by Coingecko onchain data.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="container">
+  <header class="site-head">
+    <a class="brand" href="/">PreSwap Check</a>
+    <p class="tagline">Paste a Solana token address. Get a plain-language safety report <em>before</em> you swap.</p>
+  </header>
+
+  <form id="check-form" class="check-form">
+    <label class="sr-only" for="address-input">Solana token mint address</label>
+    <input id="address-input" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+           placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">
+    <button type="submit" id="check-btn">Check token</button>
+  </form>
+
+  <div class="samples">
+    <span>Try a sample:</span>
+    <span id="sample-buttons"></span>
+  </div>
+
+  <p id="status" class="status" role="status"></p>
+  <section id="result"></section>
+
+  <section class="how">
+    <h2>How this works</h2>
+    <p>PreSwap Check reads live onchain data from the Coingecko API and applies a
+    small set of transparent rules. There is no hidden score — every verdict lists
+    its reasons.</p>
+    <ul>
+      <li><strong>High risk</strong> if the mint <em>and</em> freeze authorities are both still
+      active, or the top 10 wallets hold more than 60% of supply, or the largest
+      pool holds under $5,000, or the largest pool is under a day old with under
+      $25,000 of liquidity.</li>
+      <li><strong>Caution</strong> if any single check warns: one authority still active,
+      top-10 holders at 40–60%, largest pool at $5k–$50k, pool younger than
+      7 days, or sells making up more than 65% of recent trades.</li>
+      <li><strong>Looks OK</strong> if no check warns. Checks that cannot be verified are
+      shown as <em>unknown</em> and never guessed or counted.</li>
+    </ul>
+    <p class="fineprint">This tool is not financial advice. Onchain data can be
+    incomplete or change at any time — always do your own research before buying
+    any token.</p>
+    <p class="attribution">Data powered by
+    <a href="https://www.coingecko.com" target="_blank" rel="noopener">Coingecko</a> /
+    <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a>.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

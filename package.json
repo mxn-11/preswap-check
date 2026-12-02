@@ -1,0 +1,1 @@
+{"description":"Paste a Solana token address, get a plain-language pre-buy safety report powered by Coingecko onchain data.","engines":{"node":">=20"},"name":"preswap-check","private":true,"scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}
