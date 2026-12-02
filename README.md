@@ -16,11 +16,11 @@ Built for the Superteam Earn × Coingecko "Long Tail" hackathon, Consumer track.
 
 ## Screenshots
 
-![Home — paste a token address or try a sample](docs/screenshots/home.png)
+![Home — paste a token address or try a sample](docs/screenshots/PreSwap%20home.png)
 
-![Report for BONK — verdict: Caution (top-10 holders 40.6%)](docs/screenshots/report-bonk.png)
+![Report for BONK — verdict: Caution (top-10 holders 40.6%)](docs/screenshots/PreSwap%20BONK%20report.png)
 
-![Report for a 13-hour-old pump.fun token — verdict: High risk](docs/screenshots/report-forge.png)
+![Report for a 13-hour-old pump.fun token — verdict: High risk](docs/screenshots/PreSwap%20Forge%20report.png)
 
 ## Quick start (under 2 minutes)
 
